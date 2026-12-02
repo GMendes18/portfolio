@@ -4,32 +4,32 @@ import GlassCard from "@/components/ui/GlassCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import { motion } from "framer-motion";
-import { Code2, Cpu, Rocket, Zap } from "lucide-react";
+import { Bot, Code2, Rocket, Sparkles, Terminal, Workflow } from "lucide-react";
 
-const stats = [
-  { value: "2+", label: "Anos de experiência", icon: Code2 },
-  { value: "2-3x", label: "Mais rápido com IA", icon: Zap },
-  { value: "Full", label: "Stack completa", icon: Cpu },
+const tools = [
+  { name: "Claude", label: "Código e análise", icon: Sparkles },
+  { name: "Codex", label: "Código, testes e revisão", icon: Terminal },
+  { name: "OpenBot", label: "Bots e fluxos de IA", icon: Bot },
 ];
 
 const highlights = [
   {
     icon: Rocket,
-    title: "Entrega Rápida",
+    title: "Da ideia à produção",
     description:
-      "Utilizo ferramentas de IA para acelerar o desenvolvimento sem comprometer qualidade.",
+      "Defino o escopo, construo a interface e o backend e acompanho testes e implantação.",
+  },
+  {
+    icon: Workflow,
+    title: "IA na operação da empresa",
+    description:
+      "Mapeio tarefas repetitivas e conecto ferramentas para automatizar triagem, relatórios e rotinas internas.",
   },
   {
     icon: Code2,
-    title: "Código Limpo",
+    title: "Bots de ponta a ponta",
     description:
-      "Foco em boas práticas, código legível e manutenível para projetos de longo prazo.",
-  },
-  {
-    icon: Cpu,
-    title: "Automação Inteligente",
-    description:
-      "Integro soluções de IA para automatizar processos e aumentar eficiência.",
+      "Desenho o fluxo, conecto as fontes de informação e implanto bots para atendimento e suporte, inclusive no WhatsApp.",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function About() {
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
           title="Sobre Mim"
-          subtitle="Desenvolvedor apaixonado por criar soluções que fazem a diferença"
+          subtitle="Desenvolvimento full-stack, automação de processos e IA para empresas"
         />
 
         <motion.div
@@ -56,50 +56,44 @@ export default function About() {
           <motion.div variants={staggerItem}>
             <GlassCard hover={false} padding="lg">
               <p className="text-text-secondary text-lg leading-relaxed mb-6">
-                Sou desenvolvedor Full-Stack com{" "}
-                <span className="text-text-primary font-medium">
-                  2+ anos de experiência
-                </span>{" "}
-                criando aplicações web modernas e escaláveis.
+                Sou desenvolvedor full-stack. Crio{" "}
+                <span className="text-text-primary font-medium">produtos digitais de ponta a ponta</span>,
+                de sites e MVPs a sistemas de gestão, portais, APIs e integrações.
               </p>
               <p className="text-text-secondary text-lg leading-relaxed mb-6">
-                Domino ferramentas de{" "}
-                <span className="text-accent font-medium">
-                  Inteligência Artificial
-                </span>{" "}
-                que me permitem entregar projetos com mais velocidade — sem
-                comprometer a qualidade do código.
+                Também <span className="text-accent font-medium">implemento IA em empresas</span>.
+                Automatizo processos, integro sistemas existentes e desenvolvo bots para
+                atender clientes pelo WhatsApp, consultar informações e encaminhar
+                conversas para a equipe quando necessário.
               </p>
               <p className="text-text-secondary text-lg leading-relaxed">
-                Trabalho com{" "}
-                <span className="text-text-primary font-medium">
-                  React, Next.js, Node.js, TypeScript
-                </span>{" "}
-                PostgreSQL, entre outros. Também desenvolvo automações e
-                integrações com APIs de IA como Claude e Gemini.
+                Uso <span className="text-text-primary font-medium">Claude e Codex</span>{" "}
+                no desenvolvimento e na revisão de código, e{" "}
+                <span className="text-text-primary font-medium">OpenBot</span>{" "}
+                para construir fluxos com bots. Trabalho com React, Next.js,
+                Node.js, TypeScript e PostgreSQL.
               </p>
             </GlassCard>
 
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 mt-6">
-              {stats.map((stat) => (
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
+              {tools.map(({ name, label, icon: Icon }) => (
                 <GlassCard
-                  key={stat.label}
+                  key={name}
                   padding="sm"
                   hover={false}
                   className="text-center"
                 >
-                  <stat.icon
+                  <Icon
                     className="w-6 h-6 text-accent mx-auto mb-2"
                     aria-hidden="true"
                   />
                   <p
-                    className="text-2xl font-bold text-text-primary"
+                    className="text-sm font-bold text-text-primary sm:text-xl"
                     style={{ fontFamily: "var(--font-space-grotesk)" }}
                   >
-                    {stat.value}
+                    {name}
                   </p>
-                  <p className="text-xs text-text-muted">{stat.label}</p>
+                  <p className="text-xs text-text-muted">{label}</p>
                 </GlassCard>
               ))}
             </div>
