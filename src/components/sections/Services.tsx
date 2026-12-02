@@ -1,53 +1,60 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Globe, LayoutDashboard, Bot, Rocket, Wrench, Bug } from "lucide-react";
+import {
+  Bot,
+  BrainCircuit,
+  LayoutDashboard,
+  Rocket,
+  Workflow,
+  Wrench,
+} from "lucide-react";
 import GlassCard from "@/components/ui/GlassCard";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 
 const services = [
   {
-    icon: Globe,
-    title: "Desenvolvimento Web",
+    icon: Workflow,
+    title: "Automação de processos",
     description:
-      "Sites modernos, responsivos e otimizados para SEO. Landing pages que convertem, sites institucionais e e-commerce.",
-    features: ["Landing Pages", "Sites Institucionais", "E-commerce", "SEO"],
-  },
-  {
-    icon: LayoutDashboard,
-    title: "Aplicações SaaS",
-    description:
-      "Dashboards completos, sistemas de gestão e aplicações web complexas com foco em UX e performance.",
-    features: ["Dashboards", "Sistemas de Gestão", "Portais", "APIs"],
+      "Transformo tarefas manuais em fluxos conectados. Integro formulários, planilhas, CRMs e APIs para encaminhar leads, sincronizar dados e disparar notificações.",
+    features: ["Integrações", "CRMs", "Relatórios", "Notificações"],
   },
   {
     icon: Bot,
-    title: "Automação com IA",
+    title: "Bots e atendimento com IA",
     description:
-      "Chatbots inteligentes, automações de processos e integrações com APIs de IA como Claude e GPT.",
-    features: ["Chatbots", "Integrações IA", "Automações", "APIs"],
+      "Implanto bots de ponta a ponta para WhatsApp e canais internos. O bot consulta a base de conhecimento, faz a triagem e encaminha os casos que precisam de atendimento humano.",
+    features: ["WhatsApp", "OpenBot", "Triagem", "Base de conhecimento"],
+  },
+  {
+    icon: BrainCircuit,
+    title: "Implementação de IA para empresas",
+    description:
+      "Identifico onde a IA pode ajudar sua equipe e integro recursos como busca em documentos, classificação de solicitações e geração de relatórios aos sistemas que ela já usa.",
+    features: ["Diagnóstico", "Documentos", "Integração de IA", "Implantação"],
+  },
+  {
+    icon: LayoutDashboard,
+    title: "Desenvolvimento full-stack",
+    description:
+      "Desenvolvo sites, lojas, portais, dashboards e sistemas SaaS. Cuido da interface, das APIs, do banco de dados e das integrações.",
+    features: ["Sites e lojas", "SaaS", "APIs", "Bancos de dados"],
   },
   {
     icon: Rocket,
-    title: "MVPs para Startups",
+    title: "MVPs e novos produtos",
     description:
-      "Transformo sua ideia em produto funcional rapidamente. Foco em validação rápida com custo otimizado.",
-    features: ["Prototipagem", "Validação", "Deploy Rápido", "Iteração"],
+      "Tiro a primeira versão do papel. Defino com você o fluxo essencial, construo o produto e coloco no ar para testar com usuários reais.",
+    features: ["Prototipagem", "Escopo", "Validação", "Deploy"],
   },
   {
     icon: Wrench,
-    title: "Manutenção de Sites",
+    title: "Evolução de sistemas",
     description:
-      "Atualizações, melhorias de performance, correções e suporte contínuo para manter seu site sempre funcionando.",
-    features: ["Atualizações", "Performance", "Segurança", "Suporte"],
-  },
-  {
-    icon: Bug,
-    title: "Resolução de Bugs",
-    description:
-      "Identifico e corrijo problemas em projetos existentes. Trabalho com diversas linguagens e frameworks.",
-    features: ["Debug", "Refatoração", "Múltiplas Linguagens", "Code Review"],
+      "Assumo projetos já em funcionamento para corrigir bugs, investigar lentidão, atualizar a base e entregar novas funcionalidades.",
+    features: ["Diagnóstico", "Performance", "Refatoração", "Manutenção"],
   },
 ];
 
@@ -61,7 +68,7 @@ export default function Services() {
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <SectionHeading
           title="Serviços"
-          subtitle="Soluções sob medida para transformar suas ideias em realidade"
+          subtitle="Desenvolvimento de software, automação de operações e implantação de IA"
         />
 
         <motion.div
