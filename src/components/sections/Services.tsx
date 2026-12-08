@@ -23,10 +23,10 @@ const services = [
   },
   {
     icon: Bot,
-    title: "Bots e atendimento com IA",
+    title: "Equipes de agentes de IA",
     description:
-      "Implanto bots de ponta a ponta para WhatsApp e canais internos. O bot consulta a base de conhecimento, faz a triagem e encaminha os casos que precisam de atendimento humano.",
-    features: ["WhatsApp", "OpenBot", "Triagem", "Base de conhecimento"],
+      "Implanto equipes de agentes de IA que trabalham em conjunto, integram os sistemas da empresa e automatizam tarefas de ponta a ponta. Podem atender no WhatsApp, corrigir bugs, produzir conteúdo e apoiar campanhas de marketing.",
+    features: ["OpenBot", "WhatsApp", "Desenvolvimento", "Conteúdo e marketing"],
   },
   {
     icon: BrainCircuit,

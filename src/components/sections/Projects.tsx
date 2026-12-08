@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type PropsWithChildren } from "react";
+import type { PropsWithChildren } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import {
@@ -8,8 +8,6 @@ import {
   ChartLine,
   Brain,
   Sparkles,
-  Users,
-  GraduationCap,
   BookOpen,
   CalendarDays,
   Trophy,
@@ -17,50 +15,14 @@ import {
   ListChecks,
   Target,
   Zap,
+  Dumbbell,
   type LucideIcon,
 } from "lucide-react";
-import SpotlightCard from "@/components/ui/SpotlightCard";
 import SectionHeading from "@/components/ui/SectionHeading";
-
-const medboard = {
-  title: "MedBoard",
-  subtitle: "Plataforma de Residência Médica",
-  description:
-    "Dashboard completo para estudantes de residência médica com dois ambientes distintos: professor e aluno. Professores gerenciam tudo — simulados, cronogramas e desempenho. Alunos evoluem com tracking inteligente.",
-  image: "/projects/medboard.png",
-  environments: [
-    { icon: GraduationCap, label: "Ambiente Professor" },
-    { icon: Users, label: "Ambiente Aluno" },
-  ],
-  features: [
-    { icon: CalendarDays, text: "Cronogramas personalizados" },
-    { icon: BookOpen, text: "Banco de simulados" },
-    { icon: ChartLine, text: "Gráficos de desempenho" },
-    { icon: Trophy, text: "Sistema de conquistas" },
-    { icon: MessageCircle, text: "Chat com professor" },
-    { icon: Brain, text: "Tracking inteligente" },
-  ],
-  tech: [
-    { label: "Nuxt 3", color: "text-emerald-400 bg-emerald-400/10" },
-    { label: "Vue 3", color: "text-green-400 bg-green-400/10" },
-    { label: "NestJS", color: "text-red-400 bg-red-400/10" },
-    { label: "Prisma", color: "text-sky-400 bg-sky-400/10" },
-    { label: "Supabase", color: "text-emerald-400 bg-emerald-400/10" },
-    { label: "PostgreSQL", color: "text-blue-400 bg-blue-400/10" },
-    { label: "Pinia", color: "text-yellow-400 bg-yellow-400/10" },
-    { label: "PrimeVue 4", color: "text-violet-400 bg-violet-400/10" },
-  ],
-};
 
 type ProjectPreview = {
   image: string;
   imageAlt: string;
-};
-
-type ProjectCase = ProjectPreview & {
-  label: string;
-  title: string;
-  description: string;
 };
 
 type Project = ProjectPreview & {
@@ -69,81 +31,97 @@ type Project = ProjectPreview & {
   description?: string;
   features?: { icon: LucideIcon; text: string }[];
   tech?: string[];
-  demoUrl?: string;
-  wide?: boolean;
-  cases?: ProjectCase[];
 };
 
-const clubeCertoCases = [
-  {
-    label: "Pontos",
-    title: "Programa de pontos",
-    description:
-      "Saldo, extrato, resgate por voucher e acompanhamento dos bolsões.",
-    image: "/projects/clube-certo-pontos.webp",
-    imageAlt: "Catálogo de recompensas com opções de vale-presente e custos em pontos",
-  },
+const gazenith = {
+  title: "Gazenith",
+  subtitle: "Aplicativo de hábitos e metas com progressão de RPG",
+  description:
+    "Desenvolvi um sistema de progressão que transforma hábitos, missões e metas em XP e libera roupas e efeitos por rank. Criei também o módulo Corpo para acompanhar treinos, alimentação e progresso.",
+  screens: [
+    {
+      image: "/projects/gazenith-personagem.webp",
+      imageAlt: "Editor de personagem com retratos em estilo anime e opções de roupa, aura, moldura e efeito",
+      label: "Personalização do personagem",
+    },
+    {
+      image: "/projects/gazenith-treino.webp",
+      imageAlt: "Tela de treino com plano semanal, exercícios e registro de séries",
+      label: "Módulo Corpo",
+    },
+  ],
+  features: [
+    { icon: ListChecks, text: "Hábitos e rotinas" },
+    { icon: Target, text: "Missões e metas" },
+    { icon: Zap, text: "XP, níveis e ranks" },
+    { icon: Dumbbell, text: "Treinos e progresso" },
+  ],
+  tech: ["Next.js", "TypeScript", "Supabase", "Framer Motion"],
+  demoUrl: "https://solo-leveling-pwa-nine.vercel.app/",
+};
+
+const clubeCertoFeatures = [
   {
     label: "Gamificação",
-    title: "Gamificação de campanhas",
-    description:
-      "Caixa surpresa, roleta e raspadinha com revelação de prêmios e histórico de recompensas.",
-    image: "/projects/clube-certo-lootbox.webp",
-    imageAlt: "Caixa surpresa aberta, com tampa suspensa, estrelas e um feixe de luz azul",
+    contribution: "Implementei a abertura da caixa surpresa e a revelação do prêmio.",
+    image: "/projects/clube-certo-caixa-surpresa.webp",
+    imageAlt: "Abertura da caixa surpresa e tela de revelação de 150 pontos",
+  },
+  {
+    label: "Programa de pontos",
+    contribution: "Redesenhei a carteira e os fluxos de resgate por Pix, bolsões e transferência.",
+    image: "/projects/clube-certo-carteira-pontos.webp",
+    imageAlt: "Carteira do programa de pontos com saldo, resgate via Pix e atalhos para extrato, bolsões e transferências",
   },
   {
     label: "Sorteios",
-    title: "Sorteios",
-    description:
-      "Participação em campanhas, consulta aos números da sorte e acompanhamento dos resultados.",
+    contribution: "Implementei o sorteio simples e a exibição dos números da sorte.",
     image: "/projects/clube-certo-sorteios.webp",
     imageAlt: "Campanha de sorteio e bilhetes com um número premiado de exemplo",
   },
   {
-    label: "Retrospectiva",
-    title: "Retrospectiva de benefícios",
-    description:
-      "Vídeo personalizado por empresa que apresenta a economia e o uso de benefícios ao longo do ano.",
+    label: "Retrospectiva de benefícios",
+    contribution: "Automatizei a geração de um vídeo por empresa com os dados de economia e uso de benefícios.",
     image: "/projects/clube-certo-retrospectiva.webp",
-    imageAlt: "Quadros da retrospectiva anual com gráfico de economia e total de benefícios usados",
+    imageAlt: "Quadros de um vídeo anual personalizado com economia mensal e uso de benefícios",
   },
 ];
 
-const projects: Project[] = [
+const cenaFrames = [
   {
-    title: "Gazenith",
-    subtitle: "Aplicativo de hábitos e metas em desenvolvimento",
-    description:
-      "Transforma a rotina em um RPG. Cada hábito concluído e missão cumprida ajuda o usuário a ganhar XP e avançar de nível.",
-    image: "/projects/gazenith.webp",
-    imageAlt: "Telas do Gazenith com o painel de XP e a montagem de rotina",
-    features: [
-      { icon: ListChecks, text: "Hábitos e rotinas" },
-      { icon: Target, text: "Missões e metas" },
-      { icon: Zap, text: "XP e níveis" },
-      { icon: Trophy, text: "Ranks e emblemas" },
-    ],
-    tech: ["Next.js", "TypeScript", "Supabase", "Framer Motion"],
-    demoUrl: "https://solo-leveling-pwa-nine.vercel.app/",
+    label: "A origem do réveillon",
+    image: "/projects/cena-em-codigo-reveillon.webp",
+    imageAlt: "Dois personagens com roupas de época em um salão ilustrado",
   },
   {
-    title: "Clube Certo",
-    subtitle: "Plataforma de benefícios",
-    image: clubeCertoCases[0].image,
-    imageAlt: clubeCertoCases[0].imageAlt,
-    cases: clubeCertoCases,
+    label: "De onde vem o palmito",
+    image: "/projects/cena-em-codigo-palmito.webp",
+    imageAlt: "Personagem apresenta uma palmeira em uma paisagem da Mata Atlântica",
   },
   {
-    title: "Cena em Código",
-    subtitle: "Produção de vídeos animados",
-    description:
-      "Ferramenta que transforma roteiros em vídeos explicativos. O fluxo reúne arte, animação programática e exportação em MP4.",
-    image: "/projects/cena-em-codigo-el-nino.webp",
-    imageAlt: "Cientista ilustrado diante de uma lousa que explica a relação entre mar e vento no El Niño",
-    tech: ["Python", "JavaScript", "Canvas", "FFmpeg"],
-    wide: true,
+    label: "As cores do Natal",
+    image: "/projects/cena-em-codigo-natal.webp",
+    imageAlt: "Personagens em um salão decorado para o Natal, com árvore e lareira",
   },
 ];
+
+const medboard: Project = {
+  title: "MedBoard",
+  subtitle: "Plataforma de residência médica",
+  description:
+    "Em desenvolvimento, com ambientes para professores e alunos. Professores gerenciam simulados e cronogramas, e alunos acompanham seu desempenho e progresso.",
+  image: "/projects/medboard.png",
+  imageAlt: "Painel da plataforma MedBoard para residência médica",
+  features: [
+    { icon: CalendarDays, text: "Cronogramas personalizados" },
+    { icon: BookOpen, text: "Banco de simulados" },
+    { icon: ChartLine, text: "Gráficos de desempenho" },
+    { icon: Trophy, text: "Sistema de conquistas" },
+    { icon: MessageCircle, text: "Chat com professor" },
+    { icon: Brain, text: "Acompanhamento inteligente" },
+  ],
+  tech: ["Nuxt 3", "Vue 3", "NestJS", "Prisma", "Supabase", "PostgreSQL", "Pinia", "PrimeVue 4"],
+};
 
 // React Bits Animated Content, adapted to the existing Framer Motion runtime.
 function ProjectReveal({
@@ -156,241 +134,189 @@ function ProjectReveal({
     <motion.div
       className={className}
       initial={false}
-      whileInView={reduceMotion ? undefined : { opacity: [0.72, 1], y: [14, 0] }}
+      whileInView={reduceMotion ? undefined : { y: [8, 0] }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.5, ease: [0.2, 0.75, 0.3, 1] }}
+      transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
     >
       {children}
     </motion.div>
   );
 }
 
-// A single diagonal sweep inspired by React Bits Glare Hover.
-const coverGlare = [
-  "motion-safe:after:pointer-events-none motion-safe:after:absolute motion-safe:after:inset-0 motion-safe:after:z-10",
-  "motion-safe:after:bg-[linear-gradient(112deg,transparent_34%,rgba(255,255,255,0.14)_50%,transparent_66%)]",
-  "motion-safe:after:-translate-x-full motion-safe:hover:after:translate-x-full motion-safe:after:transition-transform motion-safe:after:duration-700",
-].join(" ");
+function ProjectTechnologies({ technologies }: { technologies: string[] }) {
+  return (
+    <ul aria-label="Tecnologias" className="flex flex-wrap gap-1.5">
+      {technologies.map((technology) => (
+        <li key={technology} className="rounded-md bg-bg-secondary px-2 py-0.5 text-xs text-text-muted">
+          {technology}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function ProjectCard({ project }: { project: Project }) {
-  const [selectedCase, setSelectedCase] = useState(0);
-  const caseId = useId();
-  const activeCase = project.cases?.[selectedCase];
-  const preview = activeCase ?? project;
-
   return (
-    <SpotlightCard
-      className="h-full rounded-2xl border border-border-glass bg-bg-glass backdrop-blur-[16px]"
-      spotlightColor="rgba(34, 197, 94, 0.15)"
-    >
-      <div
-        className={`flex h-full flex-col ${project.wide ? "md:grid md:grid-cols-2 md:items-center" : ""}`}
-      >
-        <div className={`relative aspect-video overflow-hidden bg-bg-tertiary ${coverGlare}`}>
-          <Image
-            src={preview.image}
-            alt={preview.imageAlt}
-            fill
-            sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"
-            className="object-cover object-top"
-          />
-        </div>
-
-        <div className="flex flex-1 flex-col p-6">
-          <h3 className="mb-1 font-heading text-lg font-bold text-text-primary">
-            {project.title}
-          </h3>
-          {project.subtitle && (
-            <p className="mb-3 text-xs text-text-muted">{project.subtitle}</p>
-          )}
-          {project.description && (
-            <p className="mb-4 flex-1 text-sm text-text-secondary">
-              {project.description}
-            </p>
-          )}
-
-          {project.cases && activeCase && (
-            <>
-              <div
-                role="group"
-                aria-label="Cases do Clube Certo"
-                className="mb-4 grid grid-cols-2 gap-2 lg:flex lg:flex-wrap"
-              >
-                {project.cases.map(({ label }, index) => (
-                  <button
-                    key={label}
-                    type="button"
-                    aria-pressed={index === selectedCase}
-                    aria-controls={caseId}
-                    onClick={() => setSelectedCase(index)}
-                    className="min-h-11 cursor-pointer rounded-lg border border-border-glass bg-bg-secondary px-2.5 text-xs font-medium text-text-secondary transition-colors hover:border-accent aria-pressed:border-accent/40 aria-pressed:bg-accent/10 aria-pressed:text-accent"
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <div id={caseId} aria-live="polite" className="flex-1 text-sm">
-                <h4 className="mb-1 font-medium text-text-primary">
-                  {activeCase.title}
-                </h4>
-                <p className="text-text-secondary">{activeCase.description}</p>
-              </div>
-              <p className="mt-3 text-xs text-text-muted">Capturas com dados de demonstração</p>
-            </>
-          )}
-
-          {project.features && (
-            <ul className="mb-4 grid grid-cols-2 gap-2">
-              {project.features.map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-1.5 text-xs text-text-muted">
-                  <Icon size={12} className="shrink-0 text-accent" aria-hidden="true" />
-                  {text}
-                </li>
-              ))}
-            </ul>
-          )}
-          {project.tech && (
-            <ul aria-label="Tecnologias" className="flex flex-wrap gap-1.5">
-              {project.tech.map((technology) => (
-                <li key={technology} className="rounded-md bg-bg-secondary px-2 py-0.5 text-xs text-text-muted">
-                  {technology}
-                </li>
-              ))}
-            </ul>
-          )}
-          {project.demoUrl && (
-            <a
-              href={project.demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-11 items-center gap-2 self-start rounded-xl bg-accent px-4 py-2 text-sm font-medium text-bg-primary transition-colors hover:bg-accent-hover"
-            >
-              <ExternalLink size={14} aria-hidden="true" />
-              Abrir Gazenith
-            </a>
-          )}
-        </div>
+    <article className="overflow-hidden rounded-2xl border border-border-glass bg-bg-glass backdrop-blur-[16px] md:grid md:grid-cols-2 md:items-center">
+      <div className="relative aspect-video overflow-hidden bg-bg-tertiary">
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover object-top"
+        />
       </div>
-    </SpotlightCard>
+
+      <div className="flex flex-1 flex-col p-6">
+        <h3 className="mb-1 font-heading text-lg font-bold text-text-primary">
+          {project.title}
+        </h3>
+        {project.subtitle && (
+          <p className="mb-3 text-xs text-text-muted">{project.subtitle}</p>
+        )}
+        {project.description && (
+          <p className="mb-4 flex-1 text-sm text-text-secondary">
+            {project.description}
+          </p>
+        )}
+
+        {project.features && (
+          <ul className="mb-4 grid grid-cols-2 gap-2">
+            {project.features.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-1.5 text-xs text-text-muted">
+                <Icon size={12} className="shrink-0 text-accent" aria-hidden="true" />
+                {text}
+              </li>
+            ))}
+          </ul>
+        )}
+        {project.tech && <ProjectTechnologies technologies={project.tech} />}
+      </div>
+    </article>
   );
 }
 
 export default function Projects() {
   return (
-    <section id="projetos" className="py-24 bg-bg-secondary relative">
+    <section id="projetos" className="relative scroll-mt-12 bg-bg-secondary py-16 sm:scroll-mt-4 sm:py-24">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border-glass to-transparent" />
 
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
           title="Projetos"
           subtitle="Veja alguns dos trabalhos que desenvolvi"
+          animate={false}
         />
 
         <div>
-          {/* MedBoard — Featured Project */}
           <ProjectReveal className="mb-8">
-            <div className="rounded-2xl border border-border-glass bg-bg-glass backdrop-blur-[16px] overflow-hidden">
-              <div className="grid lg:grid-cols-2">
-                {/* Screenshot */}
-                <div className={`relative aspect-video lg:aspect-auto lg:min-h-[480px] bg-gradient-to-br from-[#0a1628] to-[#0f2040] overflow-hidden ${coverGlare}`}>
-                  <Image
-                    src={medboard.image}
-                    alt="MedBoard — Plataforma de Residência Médica"
-                    fill
-                    className="object-cover object-top"
-                  />
-                  {/* Dark overlay gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-bg-glass/60 hidden lg:block" />
-
-                  {/* Dual environment badges over image */}
-                  <div className="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2">
-                    {medboard.environments.map(({ icon: Icon, label }) => (
-                      <div
-                        key={label}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-sm border border-white/10 text-xs text-white font-medium"
-                      >
-                        <Icon size={12} className="text-accent" />
-                        {label}
-                      </div>
-                    ))}
-                  </div>
+            <article aria-labelledby="gazenith-title" className="overflow-hidden rounded-2xl border border-border-glass bg-bg-glass backdrop-blur-[16px] lg:grid lg:grid-cols-2">
+              <div className="self-center p-6 sm:p-8 lg:p-10">
+                <div className="mb-3 flex items-center gap-2 text-sm font-medium text-accent">
+                  <Sparkles size={14} aria-hidden="true" />
+                  Projeto em destaque
                 </div>
-
-                {/* Info Panel with Spotlight */}
-                <SpotlightCard
-                  className="h-full"
-                  spotlightColor="rgba(34, 197, 94, 0.12)"
+                <h3 id="gazenith-title" className="mb-1 font-heading text-3xl font-bold text-text-primary">
+                  {gazenith.title}
+                </h3>
+                <p className="mb-4 text-sm text-text-muted">{gazenith.subtitle}</p>
+                <p className="mb-6 leading-relaxed text-text-secondary">
+                  {gazenith.description}
+                </p>
+                <ul className="mb-6 grid grid-cols-2 gap-x-3 gap-y-2">
+                  {gazenith.features.map(({ icon: Icon, text }) => (
+                    <li key={text} className="flex items-center gap-2 text-sm text-text-secondary">
+                      <Icon size={14} className="shrink-0 text-accent" aria-hidden="true" />
+                      {text}
+                    </li>
+                  ))}
+                </ul>
+                <ProjectTechnologies technologies={gazenith.tech} />
+                <a
+                  href={gazenith.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex min-h-11 touch-manipulation items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-medium text-bg-primary transition-colors duration-150 hover:bg-accent-hover active:bg-accent-hover"
                 >
-                  <div className="p-8 h-full flex flex-col justify-between">
-                    <div>
-                      {/* Badge */}
-                      <div className="flex items-center gap-2 text-accent text-sm font-medium mb-3">
-                        <Sparkles size={14} aria-hidden="true" />
-                        <span>Projeto em destaque</span>
-                      </div>
-
-                      <h3
-                        className="text-2xl font-bold text-text-primary mb-1"
-                        style={{ fontFamily: "var(--font-space-grotesk)" }}
-                      >
-                        {medboard.title}
-                      </h3>
-                      <p className="text-text-muted text-sm mb-4">
-                        {medboard.subtitle}
-                      </p>
-                      <p className="text-text-secondary mb-6 leading-relaxed">
-                        {medboard.description}
-                      </p>
-
-                      {/* Features grid */}
-                      <div className="grid grid-cols-2 gap-2 mb-6">
-                        {medboard.features.map((feature) => (
-                          <div
-                            key={feature.text}
-                            className="flex items-center gap-2 text-sm text-text-muted"
-                          >
-                            <feature.icon
-                              size={14}
-                              className="text-accent shrink-0"
-                            />
-                            <span>{feature.text}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Tech stack */}
-                    <div>
-                      <div className="flex flex-wrap gap-1.5 mb-6">
-                        {medboard.tech.map((t) => (
-                          <span
-                            key={t.label}
-                            className={`px-2.5 py-1 text-xs rounded-md font-medium ${t.color}`}
-                          >
-                            {t.label}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="text-sm text-text-muted italic">
-                        Projeto em desenvolvimento ativo
-                      </div>
-                    </div>
-                  </div>
-                </SpotlightCard>
+                  <ExternalLink size={14} aria-hidden="true" />
+                  Abrir Gazenith
+                </a>
               </div>
-            </div>
+
+              <div className="border-t border-border-glass bg-bg-tertiary px-4 py-5 sm:px-6 lg:border-l lg:border-t-0">
+                <div className="mx-auto grid max-w-[430px] grid-cols-2 gap-3 sm:gap-4">
+                  {gazenith.screens.map(({ image, imageAlt, label }) => (
+                    <figure key={image} className="min-w-0">
+                      <Image
+                        src={image}
+                        alt={imageAlt}
+                        width={390}
+                        height={800}
+                        sizes="(min-width: 540px) 207px, calc((100vw - 94px) / 2)"
+                        className="h-auto w-full rounded-lg border border-border-glass"
+                      />
+                      <figcaption className="mt-2 text-center text-xs text-text-secondary">
+                        {label}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </article>
           </ProjectReveal>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            {projects.map((project) => (
-              <ProjectReveal
-                key={project.title}
-                className={project.wide ? "md:col-span-2" : undefined}
-              >
-                <ProjectCard project={project} />
-              </ProjectReveal>
-            ))}
+          <div className="space-y-6">
+            <article aria-labelledby="clube-certo-title" className="rounded-2xl border border-border-glass bg-bg-glass p-5 sm:p-6">
+              <h3 id="clube-certo-title" className="mb-5 font-heading text-xl font-bold text-text-primary">Clube Certo</h3>
+              <div className="grid gap-5 sm:grid-cols-2">
+                {clubeCertoFeatures.map(({ image, imageAlt, label, contribution }) => (
+                  <figure key={image} className="min-w-0">
+                    <div className="relative aspect-video overflow-hidden rounded-lg border border-border-glass bg-bg-tertiary">
+                      <Image
+                        src={image}
+                        alt={imageAlt}
+                        fill
+                        sizes="(min-width: 1152px) 516px, (min-width: 640px) calc((100vw - 118px) / 2), calc(100vw - 90px)"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-3 space-y-1 text-sm">
+                      <p className="font-medium text-text-primary">{label}</p>
+                      <p className="text-text-secondary">{contribution}</p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+              <p className="mt-4 text-xs text-text-muted">Capturas com dados de demonstração</p>
+            </article>
+
+            <article aria-labelledby="cena-title" className="grid overflow-hidden rounded-2xl border border-border-glass bg-bg-glass md:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)]">
+              <div className="self-center p-6 sm:p-8">
+                <h3 id="cena-title" className="mb-2 font-heading text-xl font-bold text-text-primary">Cena em Código</h3>
+                <p className="mb-4 text-sm leading-relaxed text-text-secondary">
+                  Montei um fluxo de produção com agentes de IA no OpenBot. Ele reúne roteiro, criação de personagens, narração e renderização de vídeos explicativos.
+                </p>
+                <ProjectTechnologies technologies={["Python", "JavaScript", "Canvas", "FFmpeg"]} />
+              </div>
+              <div className="grid grid-cols-3 gap-2 border-t border-border-glass bg-bg-tertiary p-4 sm:gap-3 sm:p-6 md:border-l md:border-t-0">
+                {cenaFrames.map(({ image, imageAlt, label }) => (
+                  <figure key={image} className="min-w-0">
+                    <Image
+                      src={image}
+                      alt={imageAlt}
+                      width={450}
+                      height={800}
+                      sizes="(min-width: 1152px) 199px, (min-width: 768px) 19vw, 28vw"
+                      className="h-auto w-full rounded-lg border border-border-glass"
+                    />
+                    <figcaption className="mt-2 text-xs text-text-secondary">{label}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </article>
+
+            <ProjectCard project={medboard} />
           </div>
 
           <div className="mt-6 flex flex-wrap gap-x-2 rounded-xl border border-border-glass bg-bg-glass px-4 py-3 text-sm">

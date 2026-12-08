@@ -128,23 +128,3 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
-/* Link underline animation */
-.link-underline {
-  position: relative;
-}
-
-.link-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background: var(--accent);
-  transition: width var(--transition-normal);
-}
-
-.link-underline:hover::after {
-  width: 100%;
-}

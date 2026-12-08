@@ -71,7 +71,7 @@ export default function About() {
                 no desenvolvimento e na revisão de código, e{" "}
                 <span className="text-text-primary font-medium">OpenBot</span>{" "}
                 para construir fluxos com bots. Trabalho com React, Next.js,
-                Node.js, TypeScript e PostgreSQL.
+                Node.js, TypeScript, PostgreSQL e MySQL.
               </p>
             </GlassCard>
 
