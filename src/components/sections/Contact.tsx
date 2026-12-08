@@ -114,7 +114,7 @@ export default function Contact() {
     <section id="contato" className="py-24 bg-bg-secondary relative">
       {/* Background decoration */}
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border-glass to-transparent" />
-      <div className="absolute bottom-1/4 left-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 left-10 h-72 w-72 max-w-[calc(100%-2.5rem)] rounded-full bg-accent/5 blur-3xl" />
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <SectionHeading
@@ -127,7 +127,7 @@ export default function Contact() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid lg:grid-cols-2 gap-12"
+          className="grid grid-cols-1 gap-12 lg:grid-cols-2"
         >
           {/* Contact Form */}
           <motion.div variants={staggerItem}>
@@ -250,15 +250,15 @@ export default function Contact() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-4 p-4 rounded-xl bg-bg-primary/50 border border-border-glass hover:border-accent/50 transition-colors group cursor-pointer"
                   >
-                    <div className="p-2 rounded-lg bg-bg-glass group-hover:bg-accent/10 transition-colors">
+                    <div className="shrink-0 p-2 rounded-lg bg-bg-glass group-hover:bg-accent/10 transition-colors">
                       <link.icon
                         size={20}
                         className="text-text-muted group-hover:text-accent transition-colors"
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-sm text-text-muted">{link.label}</p>
-                      <p className="text-text-primary group-hover:text-accent transition-colors">
+                      <p className="wrap-anywhere text-text-primary group-hover:text-accent transition-colors">
                         {link.value}
                       </p>
                     </div>

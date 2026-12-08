@@ -7,18 +7,20 @@ interface SectionHeadingProps {
   title: string;
   subtitle?: string;
   centered?: boolean;
+  animate?: boolean;
 }
 
 export default function SectionHeading({
   title,
   subtitle,
   centered = true,
+  animate = true,
 }: SectionHeadingProps) {
   return (
     <motion.div
       variants={fadeInUp}
-      initial="hidden"
-      whileInView="visible"
+      initial={animate ? "hidden" : false}
+      whileInView={animate ? "visible" : undefined}
       viewport={{ once: true, margin: "-50px" }}
       className={`mb-12 ${centered ? "text-center" : ""}`}
     >

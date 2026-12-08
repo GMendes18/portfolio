@@ -133,7 +133,7 @@ export default function ChatWidget() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 8 }}
             transition={{ type: "spring", stiffness: 300, damping: 24 }}
-            className="fixed bottom-24 right-6 z-50 max-w-[220px]"
+            className="fixed bottom-24 right-6 z-50 hidden max-w-[220px] sm:block"
           >
             <div className="relative bg-bg-primary border border-border-glass rounded-2xl rounded-br-sm px-4 py-3 shadow-xl shadow-black/30 backdrop-blur-xl">
               <button
